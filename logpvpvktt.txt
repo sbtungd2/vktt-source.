@@ -1,0 +1,6215 @@
+{
+  "mod": "thanbinhv1_1_1",
+  "probe": "combat_api_probe_auto",
+  "autoRunning": false,
+  "intervalMs": 5000,
+  "api": {
+    "game": {
+      "hanhDongTran": {
+        "type": "function",
+        "name": "hanhDongTran",
+        "length": 1,
+        "source": "hanhDongTran(t){this.act(e=>{const i=UU(e,t);if(i)throw new Error(i);return\"khong_tick\"})}"
+      },
+      "duKienTran": {
+        "type": "function",
+        "name": "duKienTran",
+        "length": 0,
+        "source": "duKienTran(){return this.read(t=>t.run.tran?Ak(t,t.run.tran.req):void 0)}"
+      },
+      "modAction": {
+        "type": "function",
+        "name": "modAction",
+        "length": 3,
+        "source": "modAction(t,e,i){this.act(o=>B7t(o,t,e,i))}"
+      }
+    },
+    "core": {
+      "nextAutomatedAction": {
+        "type": "undefined",
+        "value": "undefined"
+      },
+      "hanhDong": {
+        "type": "undefined",
+        "value": "undefined"
+      },
+      "restoreByPill": {
+        "type": "undefined",
+        "value": "undefined"
+      },
+      "ketQuaTran": {
+        "type": "undefined",
+        "value": "undefined"
+      },
+      "taoTran": {
+        "type": "undefined",
+        "value": "undefined"
+      },
+      "taoDongMinh": {
+        "type": "undefined",
+        "value": "undefined"
+      },
+      "familiarSetup": {
+        "type": "undefined",
+        "value": "undefined"
+      }
+    },
+    "modApi": {
+      "addTickHook": {
+        "type": "function",
+        "name": "addTickHook",
+        "length": 1,
+        "source": "addTickHook(r){e(\"addTickHook\");const a=`mod:${t}:tick:${o++}`;Ce(a,s=>{n.disabled||r5(n,\"tick\",()=>r(s,Zo(s),sE(n,a,s,!0)))})}"
+      },
+      "addFinishHook": {
+        "type": "function",
+        "name": "addFinishHook",
+        "length": 1,
+        "source": "addFinishHook(r){e(\"addFinishHook\");const a=`mod:${t}:finish:${o++}`;y_(a,s=>{n.disabled||r5(n,\"finish\",()=>r(s,sE(n,a,s,!0)))})}"
+      },
+      "addEffect": {
+        "type": "function",
+        "name": "addEffect",
+        "length": 3,
+        "source": "addEffect(r,a,s){if(e(\"addEffect\"),i(\"hiệu ứng\",r),iTn(r))throw new Error(`Mod ${t}: hiệu ứng \"${r}\" đã có`);ln(r,(c,l,d)=>{n.disabled||r5(n,h(\"hiệu ứng {name}\",{name:r}),()=>a(c,l,d,sE(n,`effect:${r}`,l,!0)))}),s!=null&&s.validate&&yun.set(r,s.validate)}"
+      },
+      "addAction": {
+        "type": "function",
+        "name": "addAction",
+        "length": 2,
+        "source": "addAction(r,a){G7t(t,r,(s,c)=>{if(n.disabled)throw new Fg(h(\"Mod {ten} đang tạm tắt vì lỗi\",{ten:dc(n)}));let l=!1;const d=r5(n,h(\"hành động {name}\",{name:r}),()=>a(s,c,sE(n,`action:${r}`,s,!0,()=>{l=!0})));return l?\"khong_tick\":d})}"
+      }
+    }
+  },
+  "current": {
+    "nam": 1419.755583,
+    "hiep": 4,
+    "luot": "ta",
+    "daGiaoChien": true,
+    "ta": {
+      "ten": "Ma Thiên Ảnh",
+      "khiHuyet": 27096,
+      "khiHuyetToiDa": 27647,
+      "linhLuc": 199.1,
+      "linhLucToiDa": 217.5,
+      "statuses": [],
+      "effectsApplied": 0,
+      "controlApplied": false,
+      "frozen": false,
+      "shieldTurns": 0,
+      "turnRound": 4,
+      "daDanhThuong": false,
+      "chieu": [
+        {
+          "id": "innate.chan_nguyen_kich#0",
+          "ten": "Chân Nguyên Kích",
+          "dang": "cong",
+          "he": [
+            "vo_sac"
+          ],
+          "uy": 639.1784006316747,
+          "phi": 23,
+          "hoi": 0
+        },
+        {
+          "id": "item.van_hon_phien#1",
+          "ten": "Vạn Hồn Khốc Phong",
+          "dang": "khong_che",
+          "pack": "hon",
+          "evil": "quy",
+          "grade": 7,
+          "he": [
+            "phong"
+          ],
+          "uy": 762.7955033138406,
+          "phi": 36.4,
+          "hoi": 3,
+          "effects": [
+            {
+              "kind": "chill",
+              "turns": 2,
+              "ratio": 0.12,
+              "chance": 0.6
+            }
+          ],
+          "controlChance": 0.8,
+          "scope": "all"
+        },
+        {
+          "id": "item.quy_khoc_thuat#2",
+          "ten": "Bách Quỷ Tề Khốc",
+          "dang": "cong",
+          "lenh": "hop_kich",
+          "evil": "quy",
+          "dot": 16,
+          "grade": 5,
+          "he": [
+            "bang"
+          ],
+          "uy": 216.09354873948206,
+          "phi": 9.6,
+          "hoi": 3,
+          "markTriggers": [
+            {
+              "mark": "hon_an",
+              "ratio": 0.4
+            }
+          ]
+        },
+        {
+          "id": "item.lieu_nguyen_hoa_kinh#3",
+          "ten": "Liệt Diễm Liệu Nguyên",
+          "dang": "cong",
+          "devour": true,
+          "grade": 8,
+          "he": [
+            "hoa"
+          ],
+          "uy": 304.42309481484915,
+          "phi": 14.3,
+          "hoi": 2,
+          "effects": [
+            {
+              "kind": "burn",
+              "turns": 3,
+              "ratio": 0.35,
+              "chance": 0.75
+            },
+            {
+              "kind": "shieldBreak",
+              "turns": 2,
+              "ratio": 0.4,
+              "chance": 0.6
+            }
+          ],
+          "scope": "all"
+        },
+        {
+          "id": "item.ngoc_tinh_binh#4",
+          "ten": "Tịnh Bình Cam Lộ",
+          "dang": "hoi_phuc",
+          "grade": 7,
+          "he": [
+            "thuy"
+          ],
+          "uy": 1395.0807675669005,
+          "phi": 37.8,
+          "hoi": 2,
+          "effects": [
+            {
+              "kind": "regen",
+              "scope": "allies",
+              "turns": 2,
+              "ratio": 0.25,
+              "chance": 1
+            },
+            {
+              "kind": "cleanse",
+              "scope": "allies",
+              "turns": 1,
+              "chance": 1,
+              "count": 2
+            }
+          ],
+          "scope": "allies"
+        },
+        {
+          "id": "item.dan_hon_dang#5",
+          "ten": "Dẫn Hồn Quy Minh",
+          "dang": "khong_che",
+          "natal": true,
+          "grade": 6,
+          "he": [
+            "am"
+          ],
+          "uy": 660.8748483559194,
+          "phi": 22.1,
+          "hoi": 2,
+          "effects": [
+            {
+              "kind": "mark",
+              "mark": "hon_an",
+              "turns": 2,
+              "ratio": 0.35,
+              "chance": 0.55
+            },
+            {
+              "kind": "decay",
+              "turns": 2,
+              "ratio": 0.2,
+              "chance": 0.5
+            },
+            {
+              "kind": "decay",
+              "turns": 2,
+              "ratio": 0.25,
+              "chance": 0.1875
+            }
+          ],
+          "controlChance": 0.55,
+          "scope": "spread"
+        }
+      ]
+    },
+    "dongMinh": [
+      {
+        "id": "enemy.tam_bao_dieu",
+        "ten": "Tầm Bảo Điêu",
+        "loai": "yeu_thu",
+        "allyKind": "pet",
+        "familiarId": "fam_7htzkk",
+        "khiHuyet": 2932,
+        "khiHuyetToiDa": 16033,
+        "linhLuc": 544,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 675.877638945455,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.sa_don_tap",
+            "ten": "Sa Độn Đột Tập",
+            "dang": "cong",
+            "he": [
+              "tho"
+            ],
+            "uy": 4505.850926303034,
+            "phi": 60.5,
+            "hoi": 3
+          },
+          {
+            "id": "chieu.am_phong",
+            "ten": "Âm Phong",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 2650.5005448841375,
+            "phi": 56,
+            "hoi": 0,
+            "scope": "spread"
+          },
+          {
+            "id": "chieu.xuyen_giap_dot",
+            "ten": "Xuyên Giáp Đột",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 5407.02111156364,
+            "phi": 67.5,
+            "hoi": 2,
+            "effects": [
+              {
+                "kind": "sunder",
+                "turns": 3,
+                "ratio": 0.15,
+                "chance": 0.6
+              }
+            ]
+          },
+          {
+            "id": "chieu.quy_khoc",
+            "ten": "Quỷ Khốc",
+            "dang": "cong",
+            "he": [
+              "am"
+            ],
+            "uy": 5301.001089768275,
+            "phi": 68,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "decay",
+                "turns": 2,
+                "ratio": 0.2,
+                "chance": 0.5
+              }
+            ],
+            "scope": "all"
+          }
+        ]
+      },
+      {
+        "id": "enemy.am_hon",
+        "ten": "Âm Hồn",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_ovexkk",
+        "khiHuyet": 0,
+        "khiHuyetToiDa": 12298,
+        "linhLuc": 544,
+        "linhLucToiDa": 600,
+        "statuses": [
+          {
+            "kind": "regen",
+            "turns": 1,
+            "power": 221.364,
+            "he": [
+              "thuy"
+            ]
+          }
+        ],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 2,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 518.4111467180668,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.am_phong",
+            "ten": "Âm Phong",
+            "dang": "cong",
+            "he": [
+              "am"
+            ],
+            "uy": 1728.0371557268895,
+            "phi": 56,
+            "hoi": 0,
+            "scope": "spread"
+          },
+          {
+            "id": "item.phu_tang_than_moc#0",
+            "ten": "Phù Tang Hồi Xuân",
+            "dang": "hoi_phuc",
+            "grade": 5,
+            "he": [
+              "moc",
+              "hoa"
+            ],
+            "uy": 461.43062155312504,
+            "phi": 10.8,
+            "hoi": 2,
+            "effects": [
+              {
+                "kind": "regen",
+                "scope": "allies",
+                "turns": 2,
+                "ratio": 0.25,
+                "chance": 1
+              }
+            ],
+            "scope": "allies"
+          },
+          {
+            "id": "item.ho_gia_khoi_ky#1",
+            "ten": "Vạn Khôi Hộ Giá",
+            "dang": "thu",
+            "pack": "khoi_loi",
+            "grade": 7,
+            "he": [
+              "kim"
+            ],
+            "uy": 1814.4390135132337,
+            "phi": 39.2,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "endure",
+                "turns": 2,
+                "ratio": 0.25,
+                "chance": 1
+              }
+            ],
+            "shieldTurns": 2
+          }
+        ]
+      },
+      {
+        "id": "enemy.quy_vuong",
+        "ten": "Quỷ Vương",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_4sxy5p",
+        "khiHuyet": 12020,
+        "khiHuyetToiDa": 12298,
+        "linhLuc": 577,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 518.4111467180668,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.van_hon_phe",
+            "ten": "Vạn Hồn Phệ",
+            "dang": "cong",
+            "he": [
+              "am"
+            ],
+            "uy": 3456.074311453779,
+            "phi": 68,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "decay",
+                "turns": 2,
+                "ratio": 0.3,
+                "chance": 0.6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "enemy.am_hon",
+        "ten": "Âm Hồn",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_s6x0ux",
+        "khiHuyet": 11881,
+        "khiHuyetToiDa": 12298,
+        "linhLuc": 544,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 518.4111467180668,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.am_phong",
+            "ten": "Âm Phong",
+            "dang": "cong",
+            "he": [
+              "am"
+            ],
+            "uy": 1728.0371557268895,
+            "phi": 56,
+            "hoi": 0,
+            "scope": "spread"
+          }
+        ]
+      },
+      {
+        "id": "enemy.am_hon",
+        "ten": "Âm Hồn",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_p7l0zj",
+        "khiHuyet": 11881,
+        "khiHuyetToiDa": 12298,
+        "linhLuc": 544,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 518.4111467180668,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.am_phong",
+            "ten": "Âm Phong",
+            "dang": "cong",
+            "he": [
+              "am"
+            ],
+            "uy": 1728.0371557268895,
+            "phi": 56,
+            "hoi": 0,
+            "scope": "spread"
+          }
+        ]
+      },
+      {
+        "id": "enemy.quy_vuong",
+        "ten": "Quỷ Vương",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_5f6txv",
+        "khiHuyet": 11355,
+        "khiHuyetToiDa": 12298,
+        "linhLuc": 588.1,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 518.4111467180668,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.van_hon_phe",
+            "ten": "Vạn Hồn Phệ",
+            "dang": "cong",
+            "he": [
+              "am"
+            ],
+            "uy": 3456.074311453779,
+            "phi": 68,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "decay",
+                "turns": 2,
+                "ratio": 0.3,
+                "chance": 0.6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "enemy.hac_cuong",
+        "ten": "Hắc Cương",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_22gobx",
+        "khiHuyet": 11223,
+        "khiHuyetToiDa": 11223,
+        "linhLuc": 558,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 473.11434726181847,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.can_xe",
+            "ten": "Yêu Nha Phệ",
+            "dang": "cong",
+            "he": [
+              "tho"
+            ],
+            "uy": 1577.0478242060617,
+            "phi": 42,
+            "hoi": 0
+          }
+        ]
+      },
+      {
+        "id": "enemy.van_anh_bao",
+        "ten": "Vân Ảnh Báo",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_iz9wwi",
+        "khiHuyet": 11153,
+        "khiHuyetToiDa": 12062,
+        "linhLuc": 600,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 508.4679468374269,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.phong_anh_tap",
+            "ten": "Phong Ảnh Tập Sát",
+            "dang": "cong",
+            "he": [
+              "phong"
+            ],
+            "uy": 2203.3611029621834,
+            "phi": 49.1,
+            "hoi": 1
+          },
+          {
+            "id": "chieu.phu_dieu",
+            "ten": "Phù Diêu Cửu Vạn",
+            "dang": "cong",
+            "he": [
+              "phong"
+            ],
+            "uy": 4386.782286440546,
+            "phi": 66.5,
+            "hoi": 4
+          },
+          {
+            "id": "chieu.vo",
+            "ten": "Mãnh Phác",
+            "dang": "cong",
+            "he": [
+              "phong"
+            ],
+            "uy": 3828.4645408935676,
+            "phi": 54,
+            "hoi": 2
+          }
+        ]
+      },
+      {
+        "id": "enemy.van_anh_bao",
+        "ten": "Vân Ảnh Báo",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_4ncdsi",
+        "khiHuyet": 10860,
+        "khiHuyetToiDa": 12062,
+        "linhLuc": 550.9,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 508.4679468374269,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.phong_anh_tap",
+            "ten": "Phong Ảnh Tập Sát",
+            "dang": "cong",
+            "he": [
+              "phong"
+            ],
+            "uy": 2203.3611029621834,
+            "phi": 49.1,
+            "hoi": 1
+          },
+          {
+            "id": "chieu.quy_trao_dao_tam",
+            "ten": "Quỷ Trảo Đào Tâm",
+            "dang": "cong",
+            "he": [
+              "am"
+            ],
+            "uy": 3589.1855070877195,
+            "phi": 68,
+            "hoi": 2,
+            "effects": [
+              {
+                "kind": "decay",
+                "turns": 2,
+                "ratio": 0.25,
+                "chance": 0.5
+              }
+            ]
+          },
+          {
+            "id": "chieu.huyen_duc_phe_hon",
+            "ten": "Huyền Dực Phệ Hồn",
+            "dang": "cong",
+            "he": [
+              "am"
+            ],
+            "uy": 3190.3871174113065,
+            "phi": 63.5,
+            "hoi": 2,
+            "effects": [
+              {
+                "kind": "decay",
+                "turns": 3,
+                "ratio": 0.3,
+                "chance": 0.6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "enemy.ngoc_tuy_tinh",
+        "ten": "Ngọc Tủy Tinh",
+        "loai": "yeu_thu",
+        "allyKind": "summon",
+        "familiarId": "fam_bcoc7c",
+        "khiHuyet": 10375,
+        "khiHuyetToiDa": 12062,
+        "linhLuc": 544.1,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 1,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 508.4679468374269,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.ngoc_mang_cham",
+            "ten": "Ngọc Mang Châm",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 1993.9919483820665,
+            "phi": 42,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.phe_huyet_trao",
+            "ten": "Phệ Huyết Trảo",
+            "dang": "cong",
+            "he": [
+              "tho"
+            ],
+            "uy": 2472.5500159937624,
+            "phi": 55.9,
+            "hoi": 0,
+            "effects": [
+              {
+                "kind": "bleed",
+                "turns": 2,
+                "ratio": 0.1,
+                "chance": 0.4
+              }
+            ]
+          },
+          {
+            "id": "chieu.tho_don_tang_linh",
+            "ten": "Thổ Độn Tàng Linh",
+            "dang": "thu",
+            "he": [
+              "tho"
+            ],
+            "uy": 2392.79033805848,
+            "phi": 37.8,
+            "hoi": 3
+          }
+        ]
+      }
+    ],
+    "dich": [
+      {
+        "id": "npc.tan_tu_cao_tham.2",
+        "ten": "Lão tổ Thích Hạo",
+        "loai": "tu_si",
+        "khiHuyet": 0,
+        "khiHuyetToiDa": 38448,
+        "linhLuc": 47.4,
+        "linhLucToiDa": 184.4,
+        "statuses": [
+          {
+            "kind": "haste",
+            "turns": 1,
+            "power": 7,
+            "he": [
+              "phong"
+            ],
+            "skills": [
+              "item.tinh_phong_binh#4"
+            ]
+          }
+        ],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 2,
+        "actions": 3,
+        "combo": 0.06,
+        "mainSkill": {
+          "ten": "Khai Thiên Nhất Kích",
+          "heSo": 3.94
+        },
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 833.3785367087623,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.lien_hoan_kiem",
+            "ten": "Liên Hoàn Kiếm",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 4200.227825012163,
+            "phi": 42,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.kiem_khi_tung_hoanh",
+            "ten": "Kiếm Khí Tung Hoành",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 6720.36452001946,
+            "phi": 68,
+            "hoi": 2,
+            "scope": "spread"
+          },
+          {
+            "id": "chieu.nhat_tuyen_thien",
+            "ten": "Nhất Tuyến Thiên",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 9240.501215026758,
+            "phi": 66.5,
+            "hoi": 3
+          },
+          {
+            "id": "item.khai_thien_quyen#0",
+            "ten": "Khai Thiên Nhất Kích",
+            "dang": "cong",
+            "body": true,
+            "grade": 7,
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 9880.938082725928,
+            "phi": 37.8,
+            "hoi": 2
+          },
+          {
+            "id": "item.toai_nhac_quyen#1",
+            "ten": "Toái Nhạc Băng Quyền",
+            "dang": "cong",
+            "body": true,
+            "grade": 6,
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 3361.3624664725385,
+            "phi": 22.1,
+            "hoi": 1,
+            "effects": [
+              {
+                "kind": "empower",
+                "turns": 2,
+                "ratio": 0.3,
+                "chance": 1
+              }
+            ]
+          },
+          {
+            "id": "item.bat_diet_kim_than#2",
+            "ten": "Kim Thân Bất Diệt",
+            "dang": "thu",
+            "grade": 7,
+            "he": [
+              "kim"
+            ],
+            "uy": 5344.00546110902,
+            "phi": 39.2,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "endure",
+                "turns": 2,
+                "ratio": 0.3,
+                "chance": 1
+              }
+            ]
+          },
+          {
+            "id": "item.thai_son_ap_dinh#3",
+            "ten": "Thái Sơn Áp Đỉnh",
+            "dang": "khong_che",
+            "grade": 6,
+            "he": [
+              "tho"
+            ],
+            "uy": 2164.1903090439237,
+            "phi": 20.8,
+            "hoi": 2,
+            "effects": [
+              {
+                "kind": "sunder",
+                "turns": 2,
+                "ratio": 0.12,
+                "chance": 0.5
+              }
+            ],
+            "controlChance": 0.8
+          },
+          {
+            "id": "item.tinh_phong_binh#4",
+            "ten": "Tịnh Phong Phất Trần",
+            "dang": "hoi_phuc",
+            "grade": 7,
+            "he": [
+              "phong"
+            ],
+            "uy": 7330.927708999252,
+            "phi": 42,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "cleanse",
+                "scope": "allies",
+                "turns": 1,
+                "chance": 1,
+                "count": 2
+              },
+              {
+                "kind": "haste",
+                "scope": "allies",
+                "turns": 1,
+                "chance": 1
+              }
+            ],
+            "scope": "allies"
+          }
+        ]
+      },
+      {
+        "id": "npc.thanh_vien_the_luc.256",
+        "ten": "Tư Đồ Hiên",
+        "loai": "tu_si",
+        "khiHuyet": 0,
+        "khiHuyetToiDa": 13409,
+        "linhLuc": 166.70000000000002,
+        "linhLucToiDa": 188,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 2,
+        "actions": 3,
+        "combo": 0.06,
+        "mainSkill": {
+          "ten": "Tru Tiên Nhất Kiếm",
+          "heSo": 5.44
+        },
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 547.959915646429,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.phap_tuong",
+            "ten": "Pháp Tướng Thiên Địa",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 5625.721800636671,
+            "phi": 66.5,
+            "hoi": 4
+          },
+          {
+            "id": "item.tru_tien_kiem#0",
+            "ten": "Tru Tiên Nhất Kiếm",
+            "dang": "cong",
+            "grade": 7,
+            "he": [
+              "kim"
+            ],
+            "uy": 8652.067884090857,
+            "phi": 43.4,
+            "hoi": 2
+          },
+          {
+            "id": "item.thai_huyen_kiem_kinh#1",
+            "ten": "Nhất Kiếm Phá Pháp",
+            "dang": "cong",
+            "grade": 7,
+            "he": [
+              "kim"
+            ],
+            "uy": 3783.5536255554634,
+            "phi": 40.6,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "shieldBreak",
+                "turns": 2,
+                "ratio": 0.5,
+                "chance": 0.7
+              }
+            ]
+          },
+          {
+            "id": "item.hac_anh_phan_khong#2",
+            "ten": "Hạc Ảnh Phần Không",
+            "dang": "cong",
+            "grade": 4,
+            "he": [
+              "hoa"
+            ],
+            "uy": 469.97104029779746,
+            "phi": 6.6,
+            "hoi": 2,
+            "effects": [
+              {
+                "kind": "burn",
+                "turns": 2,
+                "ratio": 0.3,
+                "chance": 0.6
+              },
+              {
+                "kind": "haste",
+                "turns": 1,
+                "chance": 1
+              }
+            ]
+          },
+          {
+            "id": "item.hau_tho_than_bi#3",
+            "ten": "Hậu Thổ Trấn Giới",
+            "dang": "thu",
+            "grade": 7,
+            "he": [
+              "tho"
+            ],
+            "uy": 4172.1198776168085,
+            "phi": 43.4,
+            "hoi": 3,
+            "shieldTurns": 2,
+            "scope": "allies"
+          },
+          {
+            "id": "item.hon_thien_lang#4",
+            "ten": "Hỗn Thiên Triền Thân",
+            "dang": "khong_che",
+            "grade": 7,
+            "he": [
+              "hoa"
+            ],
+            "uy": 3298.4840916159965,
+            "phi": 43.4,
+            "hoi": 3,
+            "controlTurns": 2,
+            "controlChance": 0.8
+          },
+          {
+            "id": "item.ngan_hac_kiem#5",
+            "ten": "Hạc Xung Thiên Lý",
+            "dang": "cong",
+            "grade": 5,
+            "he": [
+              "hoa"
+            ],
+            "uy": 615.1465265888003,
+            "phi": 12,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "empower",
+                "turns": 2,
+                "ratio": 0.3,
+                "chance": 1
+              }
+            ]
+          },
+          {
+            "id": "item.tinh_phong_binh#6",
+            "ten": "Tịnh Phong Phất Trần",
+            "dang": "hoi_phuc",
+            "grade": 7,
+            "he": [
+              "phong"
+            ],
+            "uy": 1188.9222022970687,
+            "phi": 42,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "cleanse",
+                "scope": "allies",
+                "turns": 1,
+                "chance": 1,
+                "count": 2
+              },
+              {
+                "kind": "haste",
+                "scope": "allies",
+                "turns": 1,
+                "chance": 1
+              }
+            ],
+            "scope": "allies"
+          }
+        ]
+      },
+      {
+        "id": "npc.tan_tu_cao_tham.2",
+        "ten": "Thích Hạo",
+        "loai": "tu_si",
+        "khiHuyet": 32034,
+        "khiHuyetToiDa": 38448,
+        "linhLuc": 37,
+        "linhLucToiDa": 184.4,
+        "statuses": [
+          {
+            "kind": "haste",
+            "turns": 1,
+            "power": 7,
+            "he": [
+              "phong"
+            ],
+            "skills": [
+              "item.tinh_phong_binh#4"
+            ]
+          }
+        ],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 3,
+        "actions": 3,
+        "combo": 0.06,
+        "mainSkill": {
+          "ten": "Khai Thiên Nhất Kích",
+          "heSo": 3.94
+        },
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 833.3785367087623,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.lien_hoan_kiem",
+            "ten": "Liên Hoàn Kiếm",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 4200.227825012163,
+            "phi": 42,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.kiem_khi_tung_hoanh",
+            "ten": "Kiếm Khí Tung Hoành",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 6720.36452001946,
+            "phi": 68,
+            "hoi": 2,
+            "scope": "spread"
+          },
+          {
+            "id": "chieu.nhat_tuyen_thien",
+            "ten": "Nhất Tuyến Thiên",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 9240.501215026758,
+            "phi": 66.5,
+            "hoi": 3
+          },
+          {
+            "id": "item.khai_thien_quyen#0",
+            "ten": "Khai Thiên Nhất Kích",
+            "dang": "cong",
+            "body": true,
+            "grade": 7,
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 9880.938082725928,
+            "phi": 37.8,
+            "hoi": 2
+          },
+          {
+            "id": "item.toai_nhac_quyen#1",
+            "ten": "Toái Nhạc Băng Quyền",
+            "dang": "cong",
+            "body": true,
+            "grade": 6,
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 3361.3624664725385,
+            "phi": 22.1,
+            "hoi": 1,
+            "effects": [
+              {
+                "kind": "empower",
+                "turns": 2,
+                "ratio": 0.3,
+                "chance": 1
+              }
+            ]
+          },
+          {
+            "id": "item.bat_diet_kim_than#2",
+            "ten": "Kim Thân Bất Diệt",
+            "dang": "thu",
+            "grade": 7,
+            "he": [
+              "kim"
+            ],
+            "uy": 5344.00546110902,
+            "phi": 39.2,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "endure",
+                "turns": 2,
+                "ratio": 0.3,
+                "chance": 1
+              }
+            ]
+          },
+          {
+            "id": "item.thai_son_ap_dinh#3",
+            "ten": "Thái Sơn Áp Đỉnh",
+            "dang": "khong_che",
+            "grade": 6,
+            "he": [
+              "tho"
+            ],
+            "uy": 2164.1903090439237,
+            "phi": 20.8,
+            "hoi": 2,
+            "effects": [
+              {
+                "kind": "sunder",
+                "turns": 2,
+                "ratio": 0.12,
+                "chance": 0.5
+              }
+            ],
+            "controlChance": 0.8
+          },
+          {
+            "id": "item.tinh_phong_binh#4",
+            "ten": "Tịnh Phong Phất Trần",
+            "dang": "hoi_phuc",
+            "grade": 7,
+            "he": [
+              "phong"
+            ],
+            "uy": 7330.927708999252,
+            "phi": 42,
+            "hoi": 3,
+            "effects": [
+              {
+                "kind": "cleanse",
+                "scope": "allies",
+                "turns": 1,
+                "chance": 1,
+                "count": 2
+              },
+              {
+                "kind": "haste",
+                "scope": "allies",
+                "turns": 1,
+                "chance": 1
+              }
+            ],
+            "scope": "allies"
+          }
+        ]
+      },
+      {
+        "id": "enemy.thanh_nguu",
+        "ten": "Thanh Ngưu",
+        "loai": "yeu_thu",
+        "allyKind": "pet",
+        "familiarId": "fam_g2b6tj",
+        "khiHuyet": 0,
+        "khiHuyetToiDa": 9313,
+        "linhLuc": 312,
+        "linhLucToiDa": 324,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 2,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 292.7815182316333,
+            "phi": 12,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.giac_dot",
+            "ten": "Giác Đột Xuyên Phong",
+            "dang": "cong",
+            "he": [
+              "tho"
+            ],
+            "uy": 1405.35128751184,
+            "phi": 29.7,
+            "hoi": 2
+          }
+        ]
+      },
+      {
+        "id": "enemy.bach_ngach_ho",
+        "ten": "Bạch Ngạch Hổ",
+        "loai": "yeu_thu",
+        "allyKind": "pet",
+        "familiarId": "fam_qm1aa8",
+        "khiHuyet": 0,
+        "khiHuyetToiDa": 14759,
+        "linhLuc": 600,
+        "linhLucToiDa": 600,
+        "statuses": [],
+        "effectsApplied": 0,
+        "controlApplied": false,
+        "frozen": false,
+        "shieldTurns": 0,
+        "turnRound": 2,
+        "actions": 2,
+        "combo": 0,
+        "chieu": [
+          {
+            "id": "innate.chan_nguyen_kich",
+            "ten": "Chân Nguyên Kích",
+            "dang": "cong",
+            "he": [
+              "vo_sac"
+            ],
+            "uy": 497.7285809937766,
+            "phi": 23,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.can_xe",
+            "ten": "Yêu Nha Phệ",
+            "dang": "cong",
+            "he": [
+              "kim"
+            ],
+            "uy": 1659.0952699792551,
+            "phi": 42,
+            "hoi": 0
+          },
+          {
+            "id": "chieu.quy_giap_thu",
+            "ten": "Huyền Giáp Bế Thủ",
+            "dang": "thu",
+            "he": [
+              "kim"
+            ],
+            "uy": 2810.7025750236794,
+            "phi": 45.4,
+            "hoi": 3
+          }
+        ]
+      },
+      {
+        "id": "item.tran_ban_van_nhac",
+        "ten": "Trận nhãn Vạn Nhạc Trấn Sơn Trận",
+        "loai": "tu_si",
+        "allyKind": "formation",
+        "khiHuyet": 0,
+        "khiHuyetToiDa": 19224,
+        "chieu": []
+      }
+    ],
+    "mucTieu": "d2",
+    "nhatKyTail": [
+      "Bầy của ngươi: 17 đòn, tổng 27669 sát thương.",
+      "Thích Hạo: Tịnh Phong Phất Trần, hồi 3959 khí huyết.",
+      "Thích Hạo: Tịnh hóa, không có gì để gỡ.",
+      "Thích Hạo: Ngự phong.",
+      "Thích Hạo: Trảm Thần Phù vào Tầm Bảo Điêu, 2432 sát thương (2432 = 2.171,73 · đặc tính ×1,12).",
+      "\u0001Hiệp 4",
+      "Ma Thiên Ảnh: Hồi xuân, hồi 738 khí huyết.",
+      "Linh khế tương thông, ngươi hồi 5.4 linh lực."
+    ],
+    "battleKeys": [
+      "req",
+      "daGiaoChien",
+      "rng",
+      "hiep",
+      "luot",
+      "diTruoc",
+      "ta",
+      "dongMinh",
+      "dich",
+      "mucTieu",
+      "nhatKy",
+      "familiars",
+      "captureKinds",
+      "captureRoom",
+      "bands",
+      "link",
+      "formations",
+      "fx",
+      "playerHabit",
+      "natalUsed",
+      "skillUses",
+      "fxCtx",
+      "captureHit",
+      "bandRun"
+    ]
+  },
+  "hookEvents": [
+    {
+      "at": "2026-12-02T05:39:35.553Z",
+      "label": "auto_started",
+      "data": {
+        "intervalMs": 5000,
+        "initialState": {
+          "hasRun": false,
+          "tran": null
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T05:39:39.444Z",
+      "label": "ready_api",
+      "data": {
+        "game": {
+          "hanhDongTran": {
+            "type": "function",
+            "name": "hanhDongTran",
+            "length": 1,
+            "source": "hanhDongTran(t){this.act(e=>{const i=UU(e,t);if(i)throw new Error(i);return\"khong_tick\"})}"
+          },
+          "duKienTran": {
+            "type": "function",
+            "name": "duKienTran",
+            "length": 0,
+            "source": "duKienTran(){return this.read(t=>t.run.tran?Ak(t,t.run.tran.req):void 0)}"
+          },
+          "modAction": {
+            "type": "function",
+            "name": "modAction",
+            "length": 3,
+            "source": "modAction(t,e,i){this.act(o=>B7t(o,t,e,i))}"
+          }
+        },
+        "core": {
+          "nextAutomatedAction": {
+            "type": "undefined",
+            "value": "undefined"
+          },
+          "hanhDong": {
+            "type": "undefined",
+            "value": "undefined"
+          },
+          "restoreByPill": {
+            "type": "undefined",
+            "value": "undefined"
+          },
+          "ketQuaTran": {
+            "type": "undefined",
+            "value": "undefined"
+          },
+          "taoTran": {
+            "type": "undefined",
+            "value": "undefined"
+          },
+          "taoDongMinh": {
+            "type": "undefined",
+            "value": "undefined"
+          },
+          "familiarSetup": {
+            "type": "undefined",
+            "value": "undefined"
+          }
+        },
+        "modApi": {
+          "addTickHook": {
+            "type": "function",
+            "name": "addTickHook",
+            "length": 1,
+            "source": "addTickHook(r){e(\"addTickHook\");const a=`mod:${t}:tick:${o++}`;Ce(a,s=>{n.disabled||r5(n,\"tick\",()=>r(s,Zo(s),sE(n,a,s,!0)))})}"
+          },
+          "addFinishHook": {
+            "type": "function",
+            "name": "addFinishHook",
+            "length": 1,
+            "source": "addFinishHook(r){e(\"addFinishHook\");const a=`mod:${t}:finish:${o++}`;y_(a,s=>{n.disabled||r5(n,\"finish\",()=>r(s,sE(n,a,s,!0)))})}"
+          },
+          "addEffect": {
+            "type": "function",
+            "name": "addEffect",
+            "length": 3,
+            "source": "addEffect(r,a,s){if(e(\"addEffect\"),i(\"hiệu ứng\",r),iTn(r))throw new Error(`Mod ${t}: hiệu ứng \"${r}\" đã có`);ln(r,(c,l,d)=>{n.disabled||r5(n,h(\"hiệu ứng {name}\",{name:r}),()=>a(c,l,d,sE(n,`effect:${r}`,l,!0)))}),s!=null&&s.validate&&yun.set(r,s.validate)}"
+          },
+          "addAction": {
+            "type": "function",
+            "name": "addAction",
+            "length": 2,
+            "source": "addAction(r,a){G7t(t,r,(s,c)=>{if(n.disabled)throw new Fg(h(\"Mod {ten} đang tạm tắt vì lỗi\",{ten:dc(n)}));let l=!1;const d=r5(n,h(\"hành động {name}\",{name:r}),()=>a(s,c,sE(n,`action:${r}`,s,!0,()=>{l=!0})));return l?\"khong_tick\":d})}"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T05:39:39.449Z",
+      "label": "ready_state",
+      "data": {
+        "nam": 1419.755583,
+        "hiep": 4,
+        "luot": "ta",
+        "daGiaoChien": true,
+        "ta": {
+          "ten": "Ma Thiên Ảnh",
+          "khiHuyet": 27096,
+          "khiHuyetToiDa": 27647,
+          "linhLuc": 199.1,
+          "linhLucToiDa": 217.5,
+          "statuses": [],
+          "effectsApplied": 0,
+          "controlApplied": false,
+          "frozen": false,
+          "shieldTurns": 0,
+          "turnRound": 4,
+          "daDanhThuong": false,
+          "chieu": [
+            {
+              "id": "innate.chan_nguyen_kich#0",
+              "ten": "Chân Nguyên Kích",
+              "dang": "cong",
+              "he": [
+                "vo_sac"
+              ],
+              "uy": 639.1784006316747,
+              "phi": 23,
+              "hoi": 0
+            },
+            {
+              "id": "item.van_hon_phien#1",
+              "ten": "Vạn Hồn Khốc Phong",
+              "dang": "khong_che",
+              "pack": "hon",
+              "evil": "quy",
+              "grade": 7,
+              "he": [
+                "phong"
+              ],
+              "uy": 762.7955033138406,
+              "phi": 36.4,
+              "hoi": 3,
+              "effects": [
+                {
+                  "kind": "chill",
+                  "turns": 2,
+                  "ratio": 0.12,
+                  "chance": 0.6
+                }
+              ],
+              "controlChance": 0.8,
+              "scope": "all"
+            },
+            {
+              "id": "item.quy_khoc_thuat#2",
+              "ten": "Bách Quỷ Tề Khốc",
+              "dang": "cong",
+              "lenh": "hop_kich",
+              "evil": "quy",
+              "dot": 16,
+              "grade": 5,
+              "he": [
+                "bang"
+              ],
+              "uy": 216.09354873948206,
+              "phi": 9.6,
+              "hoi": 3,
+              "markTriggers": [
+                {
+                  "mark": "hon_an",
+                  "ratio": 0.4
+                }
+              ]
+            },
+            {
+              "id": "item.lieu_nguyen_hoa_kinh#3",
+              "ten": "Liệt Diễm Liệu Nguyên",
+              "dang": "cong",
+              "devour": true,
+              "grade": 8,
+              "he": [
+                "hoa"
+              ],
+              "uy": 304.42309481484915,
+              "phi": 14.3,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "burn",
+                  "turns": 3,
+                  "ratio": 0.35,
+                  "chance": 0.75
+                },
+                {
+                  "kind": "shieldBreak",
+                  "turns": 2,
+                  "ratio": 0.4,
+                  "chance": 0.6
+                }
+              ],
+              "scope": "all"
+            },
+            {
+              "id": "item.ngoc_tinh_binh#4",
+              "ten": "Tịnh Bình Cam Lộ",
+              "dang": "hoi_phuc",
+              "grade": 7,
+              "he": [
+                "thuy"
+              ],
+              "uy": 1395.0807675669005,
+              "phi": 37.8,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "regen",
+                  "scope": "allies",
+                  "turns": 2,
+                  "ratio": 0.25,
+                  "chance": 1
+                },
+                {
+                  "kind": "cleanse",
+                  "scope": "allies",
+                  "turns": 1,
+                  "chance": 1,
+                  "count": 2
+                }
+              ],
+              "scope": "allies"
+            },
+            {
+              "id": "item.dan_hon_dang#5",
+              "ten": "Dẫn Hồn Quy Minh",
+              "dang": "khong_che",
+              "natal": true,
+              "grade": 6,
+              "he": [
+                "am"
+              ],
+              "uy": 660.8748483559194,
+              "phi": 22.1,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "mark",
+                  "mark": "hon_an",
+                  "turns": 2,
+                  "ratio": 0.35,
+                  "chance": 0.55
+                },
+                {
+                  "kind": "decay",
+                  "turns": 2,
+                  "ratio": 0.2,
+                  "chance": 0.5
+                },
+                {
+                  "kind": "decay",
+                  "turns": 2,
+                  "ratio": 0.25,
+                  "chance": 0.1875
+                }
+              ],
+              "controlChance": 0.55,
+              "scope": "spread"
+            }
+          ]
+        },
+        "dongMinh": [
+          {
+            "id": "enemy.tam_bao_dieu",
+            "ten": "Tầm Bảo Điêu",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_7htzkk",
+            "khiHuyet": 2932,
+            "khiHuyetToiDa": 16033,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 675.877638945455,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.sa_don_tap",
+                "ten": "Sa Độn Đột Tập",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 4505.850926303034,
+                "phi": 60.5,
+                "hoi": 3
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 2650.5005448841375,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.xuyen_giap_dot",
+                "ten": "Xuyên Giáp Đột",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 5407.02111156364,
+                "phi": 67.5,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 3,
+                    "ratio": 0.15,
+                    "chance": 0.6
+                  }
+                ]
+              },
+              {
+                "id": "chieu.quy_khoc",
+                "ten": "Quỷ Khốc",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 5301.001089768275,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.2,
+                    "chance": 0.5
+                  }
+                ],
+                "scope": "all"
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_ovexkk",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [
+              {
+                "kind": "regen",
+                "turns": 1,
+                "power": 221.364,
+                "he": [
+                  "thuy"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              },
+              {
+                "id": "item.phu_tang_than_moc#0",
+                "ten": "Phù Tang Hồi Xuân",
+                "dang": "hoi_phuc",
+                "grade": 5,
+                "he": [
+                  "moc",
+                  "hoa"
+                ],
+                "uy": 461.43062155312504,
+                "phi": 10.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "regen",
+                    "scope": "allies",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              },
+              {
+                "id": "item.ho_gia_khoi_ky#1",
+                "ten": "Vạn Khôi Hộ Giá",
+                "dang": "thu",
+                "pack": "khoi_loi",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 1814.4390135132337,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 1
+                  }
+                ],
+                "shieldTurns": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.quy_vuong",
+            "ten": "Quỷ Vương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_4sxy5p",
+            "khiHuyet": 12020,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 577,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.van_hon_phe",
+                "ten": "Vạn Hồn Phệ",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3456.074311453779,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_s6x0ux",
+            "khiHuyet": 11881,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_p7l0zj",
+            "khiHuyet": 11881,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              }
+            ]
+          },
+          {
+            "id": "enemy.quy_vuong",
+            "ten": "Quỷ Vương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_5f6txv",
+            "khiHuyet": 11355,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 588.1,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.van_hon_phe",
+                "ten": "Vạn Hồn Phệ",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3456.074311453779,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.hac_cuong",
+            "ten": "Hắc Cương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_22gobx",
+            "khiHuyet": 11223,
+            "khiHuyetToiDa": 11223,
+            "linhLuc": 558,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 473.11434726181847,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.can_xe",
+                "ten": "Yêu Nha Phệ",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 1577.0478242060617,
+                "phi": 42,
+                "hoi": 0
+              }
+            ]
+          },
+          {
+            "id": "enemy.van_anh_bao",
+            "ten": "Vân Ảnh Báo",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_iz9wwi",
+            "khiHuyet": 11153,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 600,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phong_anh_tap",
+                "ten": "Phong Ảnh Tập Sát",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 2203.3611029621834,
+                "phi": 49.1,
+                "hoi": 1
+              },
+              {
+                "id": "chieu.phu_dieu",
+                "ten": "Phù Diêu Cửu Vạn",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 4386.782286440546,
+                "phi": 66.5,
+                "hoi": 4
+              },
+              {
+                "id": "chieu.vo",
+                "ten": "Mãnh Phác",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 3828.4645408935676,
+                "phi": 54,
+                "hoi": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.van_anh_bao",
+            "ten": "Vân Ảnh Báo",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_4ncdsi",
+            "khiHuyet": 10860,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 550.9,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phong_anh_tap",
+                "ten": "Phong Ảnh Tập Sát",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 2203.3611029621834,
+                "phi": 49.1,
+                "hoi": 1
+              },
+              {
+                "id": "chieu.quy_trao_dao_tam",
+                "ten": "Quỷ Trảo Đào Tâm",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3589.1855070877195,
+                "phi": 68,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 0.5
+                  }
+                ]
+              },
+              {
+                "id": "chieu.huyen_duc_phe_hon",
+                "ten": "Huyền Dực Phệ Hồn",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3190.3871174113065,
+                "phi": 63.5,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 3,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.ngoc_tuy_tinh",
+            "ten": "Ngọc Tủy Tinh",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_bcoc7c",
+            "khiHuyet": 10375,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 544.1,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 1,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.ngoc_mang_cham",
+                "ten": "Ngọc Mang Châm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 1993.9919483820665,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phe_huyet_trao",
+                "ten": "Phệ Huyết Trảo",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 2472.5500159937624,
+                "phi": 55.9,
+                "hoi": 0,
+                "effects": [
+                  {
+                    "kind": "bleed",
+                    "turns": 2,
+                    "ratio": 0.1,
+                    "chance": 0.4
+                  }
+                ]
+              },
+              {
+                "id": "chieu.tho_don_tang_linh",
+                "ten": "Thổ Độn Tàng Linh",
+                "dang": "thu",
+                "he": [
+                  "tho"
+                ],
+                "uy": 2392.79033805848,
+                "phi": 37.8,
+                "hoi": 3
+              }
+            ]
+          }
+        ],
+        "dich": [
+          {
+            "id": "npc.tan_tu_cao_tham.2",
+            "ten": "Lão tổ Thích Hạo",
+            "loai": "tu_si",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 38448,
+            "linhLuc": 47.4,
+            "linhLucToiDa": 184.4,
+            "statuses": [
+              {
+                "kind": "haste",
+                "turns": 1,
+                "power": 7,
+                "he": [
+                  "phong"
+                ],
+                "skills": [
+                  "item.tinh_phong_binh#4"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Khai Thiên Nhất Kích",
+              "heSo": 3.94
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 833.3785367087623,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.lien_hoan_kiem",
+                "ten": "Liên Hoàn Kiếm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 4200.227825012163,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.kiem_khi_tung_hoanh",
+                "ten": "Kiếm Khí Tung Hoành",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 6720.36452001946,
+                "phi": 68,
+                "hoi": 2,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.nhat_tuyen_thien",
+                "ten": "Nhất Tuyến Thiên",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 9240.501215026758,
+                "phi": 66.5,
+                "hoi": 3
+              },
+              {
+                "id": "item.khai_thien_quyen#0",
+                "ten": "Khai Thiên Nhất Kích",
+                "dang": "cong",
+                "body": true,
+                "grade": 7,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 9880.938082725928,
+                "phi": 37.8,
+                "hoi": 2
+              },
+              {
+                "id": "item.toai_nhac_quyen#1",
+                "ten": "Toái Nhạc Băng Quyền",
+                "dang": "cong",
+                "body": true,
+                "grade": 6,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 3361.3624664725385,
+                "phi": 22.1,
+                "hoi": 1,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.bat_diet_kim_than#2",
+                "ten": "Kim Thân Bất Diệt",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 5344.00546110902,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.thai_son_ap_dinh#3",
+                "ten": "Thái Sơn Áp Đỉnh",
+                "dang": "khong_che",
+                "grade": 6,
+                "he": [
+                  "tho"
+                ],
+                "uy": 2164.1903090439237,
+                "phi": 20.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 2,
+                    "ratio": 0.12,
+                    "chance": 0.5
+                  }
+                ],
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.tinh_phong_binh#4",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 7330.927708999252,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "npc.thanh_vien_the_luc.256",
+            "ten": "Tư Đồ Hiên",
+            "loai": "tu_si",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 13409,
+            "linhLuc": 166.70000000000002,
+            "linhLucToiDa": 188,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Tru Tiên Nhất Kiếm",
+              "heSo": 5.44
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 547.959915646429,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phap_tuong",
+                "ten": "Pháp Tướng Thiên Địa",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 5625.721800636671,
+                "phi": 66.5,
+                "hoi": 4
+              },
+              {
+                "id": "item.tru_tien_kiem#0",
+                "ten": "Tru Tiên Nhất Kiếm",
+                "dang": "cong",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 8652.067884090857,
+                "phi": 43.4,
+                "hoi": 2
+              },
+              {
+                "id": "item.thai_huyen_kiem_kinh#1",
+                "ten": "Nhất Kiếm Phá Pháp",
+                "dang": "cong",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 3783.5536255554634,
+                "phi": 40.6,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "shieldBreak",
+                    "turns": 2,
+                    "ratio": 0.5,
+                    "chance": 0.7
+                  }
+                ]
+              },
+              {
+                "id": "item.hac_anh_phan_khong#2",
+                "ten": "Hạc Ảnh Phần Không",
+                "dang": "cong",
+                "grade": 4,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 469.97104029779746,
+                "phi": 6.6,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "burn",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  },
+                  {
+                    "kind": "haste",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.hau_tho_than_bi#3",
+                "ten": "Hậu Thổ Trấn Giới",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "tho"
+                ],
+                "uy": 4172.1198776168085,
+                "phi": 43.4,
+                "hoi": 3,
+                "shieldTurns": 2,
+                "scope": "allies"
+              },
+              {
+                "id": "item.hon_thien_lang#4",
+                "ten": "Hỗn Thiên Triền Thân",
+                "dang": "khong_che",
+                "grade": 7,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 3298.4840916159965,
+                "phi": 43.4,
+                "hoi": 3,
+                "controlTurns": 2,
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.ngan_hac_kiem#5",
+                "ten": "Hạc Xung Thiên Lý",
+                "dang": "cong",
+                "grade": 5,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 615.1465265888003,
+                "phi": 12,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.tinh_phong_binh#6",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 1188.9222022970687,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "npc.tan_tu_cao_tham.2",
+            "ten": "Thích Hạo",
+            "loai": "tu_si",
+            "khiHuyet": 32034,
+            "khiHuyetToiDa": 38448,
+            "linhLuc": 37,
+            "linhLucToiDa": 184.4,
+            "statuses": [
+              {
+                "kind": "haste",
+                "turns": 1,
+                "power": 7,
+                "he": [
+                  "phong"
+                ],
+                "skills": [
+                  "item.tinh_phong_binh#4"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Khai Thiên Nhất Kích",
+              "heSo": 3.94
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 833.3785367087623,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.lien_hoan_kiem",
+                "ten": "Liên Hoàn Kiếm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 4200.227825012163,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.kiem_khi_tung_hoanh",
+                "ten": "Kiếm Khí Tung Hoành",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 6720.36452001946,
+                "phi": 68,
+                "hoi": 2,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.nhat_tuyen_thien",
+                "ten": "Nhất Tuyến Thiên",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 9240.501215026758,
+                "phi": 66.5,
+                "hoi": 3
+              },
+              {
+                "id": "item.khai_thien_quyen#0",
+                "ten": "Khai Thiên Nhất Kích",
+                "dang": "cong",
+                "body": true,
+                "grade": 7,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 9880.938082725928,
+                "phi": 37.8,
+                "hoi": 2
+              },
+              {
+                "id": "item.toai_nhac_quyen#1",
+                "ten": "Toái Nhạc Băng Quyền",
+                "dang": "cong",
+                "body": true,
+                "grade": 6,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 3361.3624664725385,
+                "phi": 22.1,
+                "hoi": 1,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.bat_diet_kim_than#2",
+                "ten": "Kim Thân Bất Diệt",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 5344.00546110902,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.thai_son_ap_dinh#3",
+                "ten": "Thái Sơn Áp Đỉnh",
+                "dang": "khong_che",
+                "grade": 6,
+                "he": [
+                  "tho"
+                ],
+                "uy": 2164.1903090439237,
+                "phi": 20.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 2,
+                    "ratio": 0.12,
+                    "chance": 0.5
+                  }
+                ],
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.tinh_phong_binh#4",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 7330.927708999252,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "enemy.thanh_nguu",
+            "ten": "Thanh Ngưu",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_g2b6tj",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 9313,
+            "linhLuc": 312,
+            "linhLucToiDa": 324,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 292.7815182316333,
+                "phi": 12,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.giac_dot",
+                "ten": "Giác Đột Xuyên Phong",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 1405.35128751184,
+                "phi": 29.7,
+                "hoi": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.bach_ngach_ho",
+            "ten": "Bạch Ngạch Hổ",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_qm1aa8",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 14759,
+            "linhLuc": 600,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 497.7285809937766,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.can_xe",
+                "ten": "Yêu Nha Phệ",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 1659.0952699792551,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.quy_giap_thu",
+                "ten": "Huyền Giáp Bế Thủ",
+                "dang": "thu",
+                "he": [
+                  "kim"
+                ],
+                "uy": 2810.7025750236794,
+                "phi": 45.4,
+                "hoi": 3
+              }
+            ]
+          },
+          {
+            "id": "item.tran_ban_van_nhac",
+            "ten": "Trận nhãn Vạn Nhạc Trấn Sơn Trận",
+            "loai": "tu_si",
+            "allyKind": "formation",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 19224,
+            "chieu": []
+          }
+        ],
+        "mucTieu": "d2",
+        "nhatKyTail": [
+          "Bầy của ngươi: 17 đòn, tổng 27669 sát thương.",
+          "Thích Hạo: Tịnh Phong Phất Trần, hồi 3959 khí huyết.",
+          "Thích Hạo: Tịnh hóa, không có gì để gỡ.",
+          "Thích Hạo: Ngự phong.",
+          "Thích Hạo: Trảm Thần Phù vào Tầm Bảo Điêu, 2432 sát thương (2432 = 2.171,73 · đặc tính ×1,12).",
+          "\u0001Hiệp 4",
+          "Ma Thiên Ảnh: Hồi xuân, hồi 738 khí huyết.",
+          "Linh khế tương thông, ngươi hồi 5.4 linh lực."
+        ],
+        "battleKeys": [
+          "req",
+          "daGiaoChien",
+          "rng",
+          "hiep",
+          "luot",
+          "diTruoc",
+          "ta",
+          "dongMinh",
+          "dich",
+          "mucTieu",
+          "nhatKy",
+          "familiars",
+          "captureKinds",
+          "captureRoom",
+          "bands",
+          "link",
+          "formations",
+          "fx",
+          "playerHabit",
+          "natalUsed",
+          "skillUses",
+          "fxCtx",
+          "captureHit",
+          "bandRun"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-02T05:39:40.555Z",
+      "label": "auto_sample",
+      "data": {
+        "nam": 1419.755583,
+        "hiep": 4,
+        "luot": "ta",
+        "daGiaoChien": true,
+        "ta": {
+          "ten": "Ma Thiên Ảnh",
+          "khiHuyet": 27096,
+          "khiHuyetToiDa": 27647,
+          "linhLuc": 199.1,
+          "linhLucToiDa": 217.5,
+          "statuses": [],
+          "effectsApplied": 0,
+          "controlApplied": false,
+          "frozen": false,
+          "shieldTurns": 0,
+          "turnRound": 4,
+          "daDanhThuong": false,
+          "chieu": [
+            {
+              "id": "innate.chan_nguyen_kich#0",
+              "ten": "Chân Nguyên Kích",
+              "dang": "cong",
+              "he": [
+                "vo_sac"
+              ],
+              "uy": 639.1784006316747,
+              "phi": 23,
+              "hoi": 0
+            },
+            {
+              "id": "item.van_hon_phien#1",
+              "ten": "Vạn Hồn Khốc Phong",
+              "dang": "khong_che",
+              "pack": "hon",
+              "evil": "quy",
+              "grade": 7,
+              "he": [
+                "phong"
+              ],
+              "uy": 762.7955033138406,
+              "phi": 36.4,
+              "hoi": 3,
+              "effects": [
+                {
+                  "kind": "chill",
+                  "turns": 2,
+                  "ratio": 0.12,
+                  "chance": 0.6
+                }
+              ],
+              "controlChance": 0.8,
+              "scope": "all"
+            },
+            {
+              "id": "item.quy_khoc_thuat#2",
+              "ten": "Bách Quỷ Tề Khốc",
+              "dang": "cong",
+              "lenh": "hop_kich",
+              "evil": "quy",
+              "dot": 16,
+              "grade": 5,
+              "he": [
+                "bang"
+              ],
+              "uy": 216.09354873948206,
+              "phi": 9.6,
+              "hoi": 3,
+              "markTriggers": [
+                {
+                  "mark": "hon_an",
+                  "ratio": 0.4
+                }
+              ]
+            },
+            {
+              "id": "item.lieu_nguyen_hoa_kinh#3",
+              "ten": "Liệt Diễm Liệu Nguyên",
+              "dang": "cong",
+              "devour": true,
+              "grade": 8,
+              "he": [
+                "hoa"
+              ],
+              "uy": 304.42309481484915,
+              "phi": 14.3,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "burn",
+                  "turns": 3,
+                  "ratio": 0.35,
+                  "chance": 0.75
+                },
+                {
+                  "kind": "shieldBreak",
+                  "turns": 2,
+                  "ratio": 0.4,
+                  "chance": 0.6
+                }
+              ],
+              "scope": "all"
+            },
+            {
+              "id": "item.ngoc_tinh_binh#4",
+              "ten": "Tịnh Bình Cam Lộ",
+              "dang": "hoi_phuc",
+              "grade": 7,
+              "he": [
+                "thuy"
+              ],
+              "uy": 1395.0807675669005,
+              "phi": 37.8,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "regen",
+                  "scope": "allies",
+                  "turns": 2,
+                  "ratio": 0.25,
+                  "chance": 1
+                },
+                {
+                  "kind": "cleanse",
+                  "scope": "allies",
+                  "turns": 1,
+                  "chance": 1,
+                  "count": 2
+                }
+              ],
+              "scope": "allies"
+            },
+            {
+              "id": "item.dan_hon_dang#5",
+              "ten": "Dẫn Hồn Quy Minh",
+              "dang": "khong_che",
+              "natal": true,
+              "grade": 6,
+              "he": [
+                "am"
+              ],
+              "uy": 660.8748483559194,
+              "phi": 22.1,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "mark",
+                  "mark": "hon_an",
+                  "turns": 2,
+                  "ratio": 0.35,
+                  "chance": 0.55
+                },
+                {
+                  "kind": "decay",
+                  "turns": 2,
+                  "ratio": 0.2,
+                  "chance": 0.5
+                },
+                {
+                  "kind": "decay",
+                  "turns": 2,
+                  "ratio": 0.25,
+                  "chance": 0.1875
+                }
+              ],
+              "controlChance": 0.55,
+              "scope": "spread"
+            }
+          ]
+        },
+        "dongMinh": [
+          {
+            "id": "enemy.tam_bao_dieu",
+            "ten": "Tầm Bảo Điêu",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_7htzkk",
+            "khiHuyet": 2932,
+            "khiHuyetToiDa": 16033,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 675.877638945455,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.sa_don_tap",
+                "ten": "Sa Độn Đột Tập",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 4505.850926303034,
+                "phi": 60.5,
+                "hoi": 3
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 2650.5005448841375,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.xuyen_giap_dot",
+                "ten": "Xuyên Giáp Đột",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 5407.02111156364,
+                "phi": 67.5,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 3,
+                    "ratio": 0.15,
+                    "chance": 0.6
+                  }
+                ]
+              },
+              {
+                "id": "chieu.quy_khoc",
+                "ten": "Quỷ Khốc",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 5301.001089768275,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.2,
+                    "chance": 0.5
+                  }
+                ],
+                "scope": "all"
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_ovexkk",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [
+              {
+                "kind": "regen",
+                "turns": 1,
+                "power": 221.364,
+                "he": [
+                  "thuy"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              },
+              {
+                "id": "item.phu_tang_than_moc#0",
+                "ten": "Phù Tang Hồi Xuân",
+                "dang": "hoi_phuc",
+                "grade": 5,
+                "he": [
+                  "moc",
+                  "hoa"
+                ],
+                "uy": 461.43062155312504,
+                "phi": 10.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "regen",
+                    "scope": "allies",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              },
+              {
+                "id": "item.ho_gia_khoi_ky#1",
+                "ten": "Vạn Khôi Hộ Giá",
+                "dang": "thu",
+                "pack": "khoi_loi",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 1814.4390135132337,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 1
+                  }
+                ],
+                "shieldTurns": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.quy_vuong",
+            "ten": "Quỷ Vương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_4sxy5p",
+            "khiHuyet": 12020,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 577,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.van_hon_phe",
+                "ten": "Vạn Hồn Phệ",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3456.074311453779,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_s6x0ux",
+            "khiHuyet": 11881,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_p7l0zj",
+            "khiHuyet": 11881,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              }
+            ]
+          },
+          {
+            "id": "enemy.quy_vuong",
+            "ten": "Quỷ Vương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_5f6txv",
+            "khiHuyet": 11355,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 588.1,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.van_hon_phe",
+                "ten": "Vạn Hồn Phệ",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3456.074311453779,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.hac_cuong",
+            "ten": "Hắc Cương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_22gobx",
+            "khiHuyet": 11223,
+            "khiHuyetToiDa": 11223,
+            "linhLuc": 558,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 473.11434726181847,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.can_xe",
+                "ten": "Yêu Nha Phệ",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 1577.0478242060617,
+                "phi": 42,
+                "hoi": 0
+              }
+            ]
+          },
+          {
+            "id": "enemy.van_anh_bao",
+            "ten": "Vân Ảnh Báo",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_iz9wwi",
+            "khiHuyet": 11153,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 600,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phong_anh_tap",
+                "ten": "Phong Ảnh Tập Sát",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 2203.3611029621834,
+                "phi": 49.1,
+                "hoi": 1
+              },
+              {
+                "id": "chieu.phu_dieu",
+                "ten": "Phù Diêu Cửu Vạn",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 4386.782286440546,
+                "phi": 66.5,
+                "hoi": 4
+              },
+              {
+                "id": "chieu.vo",
+                "ten": "Mãnh Phác",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 3828.4645408935676,
+                "phi": 54,
+                "hoi": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.van_anh_bao",
+            "ten": "Vân Ảnh Báo",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_4ncdsi",
+            "khiHuyet": 10860,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 550.9,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phong_anh_tap",
+                "ten": "Phong Ảnh Tập Sát",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 2203.3611029621834,
+                "phi": 49.1,
+                "hoi": 1
+              },
+              {
+                "id": "chieu.quy_trao_dao_tam",
+                "ten": "Quỷ Trảo Đào Tâm",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3589.1855070877195,
+                "phi": 68,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 0.5
+                  }
+                ]
+              },
+              {
+                "id": "chieu.huyen_duc_phe_hon",
+                "ten": "Huyền Dực Phệ Hồn",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3190.3871174113065,
+                "phi": 63.5,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 3,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.ngoc_tuy_tinh",
+            "ten": "Ngọc Tủy Tinh",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_bcoc7c",
+            "khiHuyet": 10375,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 544.1,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 1,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.ngoc_mang_cham",
+                "ten": "Ngọc Mang Châm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 1993.9919483820665,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phe_huyet_trao",
+                "ten": "Phệ Huyết Trảo",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 2472.5500159937624,
+                "phi": 55.9,
+                "hoi": 0,
+                "effects": [
+                  {
+                    "kind": "bleed",
+                    "turns": 2,
+                    "ratio": 0.1,
+                    "chance": 0.4
+                  }
+                ]
+              },
+              {
+                "id": "chieu.tho_don_tang_linh",
+                "ten": "Thổ Độn Tàng Linh",
+                "dang": "thu",
+                "he": [
+                  "tho"
+                ],
+                "uy": 2392.79033805848,
+                "phi": 37.8,
+                "hoi": 3
+              }
+            ]
+          }
+        ],
+        "dich": [
+          {
+            "id": "npc.tan_tu_cao_tham.2",
+            "ten": "Lão tổ Thích Hạo",
+            "loai": "tu_si",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 38448,
+            "linhLuc": 47.4,
+            "linhLucToiDa": 184.4,
+            "statuses": [
+              {
+                "kind": "haste",
+                "turns": 1,
+                "power": 7,
+                "he": [
+                  "phong"
+                ],
+                "skills": [
+                  "item.tinh_phong_binh#4"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Khai Thiên Nhất Kích",
+              "heSo": 3.94
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 833.3785367087623,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.lien_hoan_kiem",
+                "ten": "Liên Hoàn Kiếm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 4200.227825012163,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.kiem_khi_tung_hoanh",
+                "ten": "Kiếm Khí Tung Hoành",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 6720.36452001946,
+                "phi": 68,
+                "hoi": 2,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.nhat_tuyen_thien",
+                "ten": "Nhất Tuyến Thiên",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 9240.501215026758,
+                "phi": 66.5,
+                "hoi": 3
+              },
+              {
+                "id": "item.khai_thien_quyen#0",
+                "ten": "Khai Thiên Nhất Kích",
+                "dang": "cong",
+                "body": true,
+                "grade": 7,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 9880.938082725928,
+                "phi": 37.8,
+                "hoi": 2
+              },
+              {
+                "id": "item.toai_nhac_quyen#1",
+                "ten": "Toái Nhạc Băng Quyền",
+                "dang": "cong",
+                "body": true,
+                "grade": 6,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 3361.3624664725385,
+                "phi": 22.1,
+                "hoi": 1,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.bat_diet_kim_than#2",
+                "ten": "Kim Thân Bất Diệt",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 5344.00546110902,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.thai_son_ap_dinh#3",
+                "ten": "Thái Sơn Áp Đỉnh",
+                "dang": "khong_che",
+                "grade": 6,
+                "he": [
+                  "tho"
+                ],
+                "uy": 2164.1903090439237,
+                "phi": 20.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 2,
+                    "ratio": 0.12,
+                    "chance": 0.5
+                  }
+                ],
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.tinh_phong_binh#4",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 7330.927708999252,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "npc.thanh_vien_the_luc.256",
+            "ten": "Tư Đồ Hiên",
+            "loai": "tu_si",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 13409,
+            "linhLuc": 166.70000000000002,
+            "linhLucToiDa": 188,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Tru Tiên Nhất Kiếm",
+              "heSo": 5.44
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 547.959915646429,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phap_tuong",
+                "ten": "Pháp Tướng Thiên Địa",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 5625.721800636671,
+                "phi": 66.5,
+                "hoi": 4
+              },
+              {
+                "id": "item.tru_tien_kiem#0",
+                "ten": "Tru Tiên Nhất Kiếm",
+                "dang": "cong",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 8652.067884090857,
+                "phi": 43.4,
+                "hoi": 2
+              },
+              {
+                "id": "item.thai_huyen_kiem_kinh#1",
+                "ten": "Nhất Kiếm Phá Pháp",
+                "dang": "cong",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 3783.5536255554634,
+                "phi": 40.6,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "shieldBreak",
+                    "turns": 2,
+                    "ratio": 0.5,
+                    "chance": 0.7
+                  }
+                ]
+              },
+              {
+                "id": "item.hac_anh_phan_khong#2",
+                "ten": "Hạc Ảnh Phần Không",
+                "dang": "cong",
+                "grade": 4,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 469.97104029779746,
+                "phi": 6.6,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "burn",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  },
+                  {
+                    "kind": "haste",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.hau_tho_than_bi#3",
+                "ten": "Hậu Thổ Trấn Giới",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "tho"
+                ],
+                "uy": 4172.1198776168085,
+                "phi": 43.4,
+                "hoi": 3,
+                "shieldTurns": 2,
+                "scope": "allies"
+              },
+              {
+                "id": "item.hon_thien_lang#4",
+                "ten": "Hỗn Thiên Triền Thân",
+                "dang": "khong_che",
+                "grade": 7,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 3298.4840916159965,
+                "phi": 43.4,
+                "hoi": 3,
+                "controlTurns": 2,
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.ngan_hac_kiem#5",
+                "ten": "Hạc Xung Thiên Lý",
+                "dang": "cong",
+                "grade": 5,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 615.1465265888003,
+                "phi": 12,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.tinh_phong_binh#6",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 1188.9222022970687,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "npc.tan_tu_cao_tham.2",
+            "ten": "Thích Hạo",
+            "loai": "tu_si",
+            "khiHuyet": 32034,
+            "khiHuyetToiDa": 38448,
+            "linhLuc": 37,
+            "linhLucToiDa": 184.4,
+            "statuses": [
+              {
+                "kind": "haste",
+                "turns": 1,
+                "power": 7,
+                "he": [
+                  "phong"
+                ],
+                "skills": [
+                  "item.tinh_phong_binh#4"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Khai Thiên Nhất Kích",
+              "heSo": 3.94
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 833.3785367087623,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.lien_hoan_kiem",
+                "ten": "Liên Hoàn Kiếm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 4200.227825012163,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.kiem_khi_tung_hoanh",
+                "ten": "Kiếm Khí Tung Hoành",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 6720.36452001946,
+                "phi": 68,
+                "hoi": 2,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.nhat_tuyen_thien",
+                "ten": "Nhất Tuyến Thiên",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 9240.501215026758,
+                "phi": 66.5,
+                "hoi": 3
+              },
+              {
+                "id": "item.khai_thien_quyen#0",
+                "ten": "Khai Thiên Nhất Kích",
+                "dang": "cong",
+                "body": true,
+                "grade": 7,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 9880.938082725928,
+                "phi": 37.8,
+                "hoi": 2
+              },
+              {
+                "id": "item.toai_nhac_quyen#1",
+                "ten": "Toái Nhạc Băng Quyền",
+                "dang": "cong",
+                "body": true,
+                "grade": 6,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 3361.3624664725385,
+                "phi": 22.1,
+                "hoi": 1,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.bat_diet_kim_than#2",
+                "ten": "Kim Thân Bất Diệt",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 5344.00546110902,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.thai_son_ap_dinh#3",
+                "ten": "Thái Sơn Áp Đỉnh",
+                "dang": "khong_che",
+                "grade": 6,
+                "he": [
+                  "tho"
+                ],
+                "uy": 2164.1903090439237,
+                "phi": 20.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 2,
+                    "ratio": 0.12,
+                    "chance": 0.5
+                  }
+                ],
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.tinh_phong_binh#4",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 7330.927708999252,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "enemy.thanh_nguu",
+            "ten": "Thanh Ngưu",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_g2b6tj",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 9313,
+            "linhLuc": 312,
+            "linhLucToiDa": 324,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 292.7815182316333,
+                "phi": 12,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.giac_dot",
+                "ten": "Giác Đột Xuyên Phong",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 1405.35128751184,
+                "phi": 29.7,
+                "hoi": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.bach_ngach_ho",
+            "ten": "Bạch Ngạch Hổ",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_qm1aa8",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 14759,
+            "linhLuc": 600,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 497.7285809937766,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.can_xe",
+                "ten": "Yêu Nha Phệ",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 1659.0952699792551,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.quy_giap_thu",
+                "ten": "Huyền Giáp Bế Thủ",
+                "dang": "thu",
+                "he": [
+                  "kim"
+                ],
+                "uy": 2810.7025750236794,
+                "phi": 45.4,
+                "hoi": 3
+              }
+            ]
+          },
+          {
+            "id": "item.tran_ban_van_nhac",
+            "ten": "Trận nhãn Vạn Nhạc Trấn Sơn Trận",
+            "loai": "tu_si",
+            "allyKind": "formation",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 19224,
+            "chieu": []
+          }
+        ],
+        "mucTieu": "d2",
+        "nhatKyTail": [
+          "Bầy của ngươi: 17 đòn, tổng 27669 sát thương.",
+          "Thích Hạo: Tịnh Phong Phất Trần, hồi 3959 khí huyết.",
+          "Thích Hạo: Tịnh hóa, không có gì để gỡ.",
+          "Thích Hạo: Ngự phong.",
+          "Thích Hạo: Trảm Thần Phù vào Tầm Bảo Điêu, 2432 sát thương (2432 = 2.171,73 · đặc tính ×1,12).",
+          "\u0001Hiệp 4",
+          "Ma Thiên Ảnh: Hồi xuân, hồi 738 khí huyết.",
+          "Linh khế tương thông, ngươi hồi 5.4 linh lực."
+        ],
+        "battleKeys": [
+          "req",
+          "daGiaoChien",
+          "rng",
+          "hiep",
+          "luot",
+          "diTruoc",
+          "ta",
+          "dongMinh",
+          "dich",
+          "mucTieu",
+          "nhatKy",
+          "familiars",
+          "captureKinds",
+          "captureRoom",
+          "bands",
+          "link",
+          "formations",
+          "fx",
+          "playerHabit",
+          "natalUsed",
+          "skillUses",
+          "fxCtx",
+          "captureHit",
+          "bandRun"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-02T05:39:43.013Z",
+      "label": "auto_stopped",
+      "data": {
+        "nam": 1419.755583,
+        "hiep": 4,
+        "luot": "ta",
+        "daGiaoChien": true,
+        "ta": {
+          "ten": "Ma Thiên Ảnh",
+          "khiHuyet": 27096,
+          "khiHuyetToiDa": 27647,
+          "linhLuc": 199.1,
+          "linhLucToiDa": 217.5,
+          "statuses": [],
+          "effectsApplied": 0,
+          "controlApplied": false,
+          "frozen": false,
+          "shieldTurns": 0,
+          "turnRound": 4,
+          "daDanhThuong": false,
+          "chieu": [
+            {
+              "id": "innate.chan_nguyen_kich#0",
+              "ten": "Chân Nguyên Kích",
+              "dang": "cong",
+              "he": [
+                "vo_sac"
+              ],
+              "uy": 639.1784006316747,
+              "phi": 23,
+              "hoi": 0
+            },
+            {
+              "id": "item.van_hon_phien#1",
+              "ten": "Vạn Hồn Khốc Phong",
+              "dang": "khong_che",
+              "pack": "hon",
+              "evil": "quy",
+              "grade": 7,
+              "he": [
+                "phong"
+              ],
+              "uy": 762.7955033138406,
+              "phi": 36.4,
+              "hoi": 3,
+              "effects": [
+                {
+                  "kind": "chill",
+                  "turns": 2,
+                  "ratio": 0.12,
+                  "chance": 0.6
+                }
+              ],
+              "controlChance": 0.8,
+              "scope": "all"
+            },
+            {
+              "id": "item.quy_khoc_thuat#2",
+              "ten": "Bách Quỷ Tề Khốc",
+              "dang": "cong",
+              "lenh": "hop_kich",
+              "evil": "quy",
+              "dot": 16,
+              "grade": 5,
+              "he": [
+                "bang"
+              ],
+              "uy": 216.09354873948206,
+              "phi": 9.6,
+              "hoi": 3,
+              "markTriggers": [
+                {
+                  "mark": "hon_an",
+                  "ratio": 0.4
+                }
+              ]
+            },
+            {
+              "id": "item.lieu_nguyen_hoa_kinh#3",
+              "ten": "Liệt Diễm Liệu Nguyên",
+              "dang": "cong",
+              "devour": true,
+              "grade": 8,
+              "he": [
+                "hoa"
+              ],
+              "uy": 304.42309481484915,
+              "phi": 14.3,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "burn",
+                  "turns": 3,
+                  "ratio": 0.35,
+                  "chance": 0.75
+                },
+                {
+                  "kind": "shieldBreak",
+                  "turns": 2,
+                  "ratio": 0.4,
+                  "chance": 0.6
+                }
+              ],
+              "scope": "all"
+            },
+            {
+              "id": "item.ngoc_tinh_binh#4",
+              "ten": "Tịnh Bình Cam Lộ",
+              "dang": "hoi_phuc",
+              "grade": 7,
+              "he": [
+                "thuy"
+              ],
+              "uy": 1395.0807675669005,
+              "phi": 37.8,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "regen",
+                  "scope": "allies",
+                  "turns": 2,
+                  "ratio": 0.25,
+                  "chance": 1
+                },
+                {
+                  "kind": "cleanse",
+                  "scope": "allies",
+                  "turns": 1,
+                  "chance": 1,
+                  "count": 2
+                }
+              ],
+              "scope": "allies"
+            },
+            {
+              "id": "item.dan_hon_dang#5",
+              "ten": "Dẫn Hồn Quy Minh",
+              "dang": "khong_che",
+              "natal": true,
+              "grade": 6,
+              "he": [
+                "am"
+              ],
+              "uy": 660.8748483559194,
+              "phi": 22.1,
+              "hoi": 2,
+              "effects": [
+                {
+                  "kind": "mark",
+                  "mark": "hon_an",
+                  "turns": 2,
+                  "ratio": 0.35,
+                  "chance": 0.55
+                },
+                {
+                  "kind": "decay",
+                  "turns": 2,
+                  "ratio": 0.2,
+                  "chance": 0.5
+                },
+                {
+                  "kind": "decay",
+                  "turns": 2,
+                  "ratio": 0.25,
+                  "chance": 0.1875
+                }
+              ],
+              "controlChance": 0.55,
+              "scope": "spread"
+            }
+          ]
+        },
+        "dongMinh": [
+          {
+            "id": "enemy.tam_bao_dieu",
+            "ten": "Tầm Bảo Điêu",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_7htzkk",
+            "khiHuyet": 2932,
+            "khiHuyetToiDa": 16033,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 675.877638945455,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.sa_don_tap",
+                "ten": "Sa Độn Đột Tập",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 4505.850926303034,
+                "phi": 60.5,
+                "hoi": 3
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 2650.5005448841375,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.xuyen_giap_dot",
+                "ten": "Xuyên Giáp Đột",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 5407.02111156364,
+                "phi": 67.5,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 3,
+                    "ratio": 0.15,
+                    "chance": 0.6
+                  }
+                ]
+              },
+              {
+                "id": "chieu.quy_khoc",
+                "ten": "Quỷ Khốc",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 5301.001089768275,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.2,
+                    "chance": 0.5
+                  }
+                ],
+                "scope": "all"
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_ovexkk",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [
+              {
+                "kind": "regen",
+                "turns": 1,
+                "power": 221.364,
+                "he": [
+                  "thuy"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              },
+              {
+                "id": "item.phu_tang_than_moc#0",
+                "ten": "Phù Tang Hồi Xuân",
+                "dang": "hoi_phuc",
+                "grade": 5,
+                "he": [
+                  "moc",
+                  "hoa"
+                ],
+                "uy": 461.43062155312504,
+                "phi": 10.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "regen",
+                    "scope": "allies",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              },
+              {
+                "id": "item.ho_gia_khoi_ky#1",
+                "ten": "Vạn Khôi Hộ Giá",
+                "dang": "thu",
+                "pack": "khoi_loi",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 1814.4390135132337,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 1
+                  }
+                ],
+                "shieldTurns": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.quy_vuong",
+            "ten": "Quỷ Vương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_4sxy5p",
+            "khiHuyet": 12020,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 577,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.van_hon_phe",
+                "ten": "Vạn Hồn Phệ",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3456.074311453779,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_s6x0ux",
+            "khiHuyet": 11881,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              }
+            ]
+          },
+          {
+            "id": "enemy.am_hon",
+            "ten": "Âm Hồn",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_p7l0zj",
+            "khiHuyet": 11881,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 544,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.am_phong",
+                "ten": "Âm Phong",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 1728.0371557268895,
+                "phi": 56,
+                "hoi": 0,
+                "scope": "spread"
+              }
+            ]
+          },
+          {
+            "id": "enemy.quy_vuong",
+            "ten": "Quỷ Vương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_5f6txv",
+            "khiHuyet": 11355,
+            "khiHuyetToiDa": 12298,
+            "linhLuc": 588.1,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 518.4111467180668,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.van_hon_phe",
+                "ten": "Vạn Hồn Phệ",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3456.074311453779,
+                "phi": 68,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.hac_cuong",
+            "ten": "Hắc Cương",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_22gobx",
+            "khiHuyet": 11223,
+            "khiHuyetToiDa": 11223,
+            "linhLuc": 558,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 473.11434726181847,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.can_xe",
+                "ten": "Yêu Nha Phệ",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 1577.0478242060617,
+                "phi": 42,
+                "hoi": 0
+              }
+            ]
+          },
+          {
+            "id": "enemy.van_anh_bao",
+            "ten": "Vân Ảnh Báo",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_iz9wwi",
+            "khiHuyet": 11153,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 600,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phong_anh_tap",
+                "ten": "Phong Ảnh Tập Sát",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 2203.3611029621834,
+                "phi": 49.1,
+                "hoi": 1
+              },
+              {
+                "id": "chieu.phu_dieu",
+                "ten": "Phù Diêu Cửu Vạn",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 4386.782286440546,
+                "phi": 66.5,
+                "hoi": 4
+              },
+              {
+                "id": "chieu.vo",
+                "ten": "Mãnh Phác",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 3828.4645408935676,
+                "phi": 54,
+                "hoi": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.van_anh_bao",
+            "ten": "Vân Ảnh Báo",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_4ncdsi",
+            "khiHuyet": 10860,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 550.9,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phong_anh_tap",
+                "ten": "Phong Ảnh Tập Sát",
+                "dang": "cong",
+                "he": [
+                  "phong"
+                ],
+                "uy": 2203.3611029621834,
+                "phi": 49.1,
+                "hoi": 1
+              },
+              {
+                "id": "chieu.quy_trao_dao_tam",
+                "ten": "Quỷ Trảo Đào Tâm",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3589.1855070877195,
+                "phi": 68,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 2,
+                    "ratio": 0.25,
+                    "chance": 0.5
+                  }
+                ]
+              },
+              {
+                "id": "chieu.huyen_duc_phe_hon",
+                "ten": "Huyền Dực Phệ Hồn",
+                "dang": "cong",
+                "he": [
+                  "am"
+                ],
+                "uy": 3190.3871174113065,
+                "phi": 63.5,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "decay",
+                    "turns": 3,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enemy.ngoc_tuy_tinh",
+            "ten": "Ngọc Tủy Tinh",
+            "loai": "yeu_thu",
+            "allyKind": "summon",
+            "familiarId": "fam_bcoc7c",
+            "khiHuyet": 10375,
+            "khiHuyetToiDa": 12062,
+            "linhLuc": 544.1,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 1,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 508.4679468374269,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.ngoc_mang_cham",
+                "ten": "Ngọc Mang Châm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 1993.9919483820665,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phe_huyet_trao",
+                "ten": "Phệ Huyết Trảo",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 2472.5500159937624,
+                "phi": 55.9,
+                "hoi": 0,
+                "effects": [
+                  {
+                    "kind": "bleed",
+                    "turns": 2,
+                    "ratio": 0.1,
+                    "chance": 0.4
+                  }
+                ]
+              },
+              {
+                "id": "chieu.tho_don_tang_linh",
+                "ten": "Thổ Độn Tàng Linh",
+                "dang": "thu",
+                "he": [
+                  "tho"
+                ],
+                "uy": 2392.79033805848,
+                "phi": 37.8,
+                "hoi": 3
+              }
+            ]
+          }
+        ],
+        "dich": [
+          {
+            "id": "npc.tan_tu_cao_tham.2",
+            "ten": "Lão tổ Thích Hạo",
+            "loai": "tu_si",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 38448,
+            "linhLuc": 47.4,
+            "linhLucToiDa": 184.4,
+            "statuses": [
+              {
+                "kind": "haste",
+                "turns": 1,
+                "power": 7,
+                "he": [
+                  "phong"
+                ],
+                "skills": [
+                  "item.tinh_phong_binh#4"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Khai Thiên Nhất Kích",
+              "heSo": 3.94
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 833.3785367087623,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.lien_hoan_kiem",
+                "ten": "Liên Hoàn Kiếm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 4200.227825012163,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.kiem_khi_tung_hoanh",
+                "ten": "Kiếm Khí Tung Hoành",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 6720.36452001946,
+                "phi": 68,
+                "hoi": 2,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.nhat_tuyen_thien",
+                "ten": "Nhất Tuyến Thiên",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 9240.501215026758,
+                "phi": 66.5,
+                "hoi": 3
+              },
+              {
+                "id": "item.khai_thien_quyen#0",
+                "ten": "Khai Thiên Nhất Kích",
+                "dang": "cong",
+                "body": true,
+                "grade": 7,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 9880.938082725928,
+                "phi": 37.8,
+                "hoi": 2
+              },
+              {
+                "id": "item.toai_nhac_quyen#1",
+                "ten": "Toái Nhạc Băng Quyền",
+                "dang": "cong",
+                "body": true,
+                "grade": 6,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 3361.3624664725385,
+                "phi": 22.1,
+                "hoi": 1,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.bat_diet_kim_than#2",
+                "ten": "Kim Thân Bất Diệt",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 5344.00546110902,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.thai_son_ap_dinh#3",
+                "ten": "Thái Sơn Áp Đỉnh",
+                "dang": "khong_che",
+                "grade": 6,
+                "he": [
+                  "tho"
+                ],
+                "uy": 2164.1903090439237,
+                "phi": 20.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 2,
+                    "ratio": 0.12,
+                    "chance": 0.5
+                  }
+                ],
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.tinh_phong_binh#4",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 7330.927708999252,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "npc.thanh_vien_the_luc.256",
+            "ten": "Tư Đồ Hiên",
+            "loai": "tu_si",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 13409,
+            "linhLuc": 166.70000000000002,
+            "linhLucToiDa": 188,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Tru Tiên Nhất Kiếm",
+              "heSo": 5.44
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 547.959915646429,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.phap_tuong",
+                "ten": "Pháp Tướng Thiên Địa",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 5625.721800636671,
+                "phi": 66.5,
+                "hoi": 4
+              },
+              {
+                "id": "item.tru_tien_kiem#0",
+                "ten": "Tru Tiên Nhất Kiếm",
+                "dang": "cong",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 8652.067884090857,
+                "phi": 43.4,
+                "hoi": 2
+              },
+              {
+                "id": "item.thai_huyen_kiem_kinh#1",
+                "ten": "Nhất Kiếm Phá Pháp",
+                "dang": "cong",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 3783.5536255554634,
+                "phi": 40.6,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "shieldBreak",
+                    "turns": 2,
+                    "ratio": 0.5,
+                    "chance": 0.7
+                  }
+                ]
+              },
+              {
+                "id": "item.hac_anh_phan_khong#2",
+                "ten": "Hạc Ảnh Phần Không",
+                "dang": "cong",
+                "grade": 4,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 469.97104029779746,
+                "phi": 6.6,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "burn",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 0.6
+                  },
+                  {
+                    "kind": "haste",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.hau_tho_than_bi#3",
+                "ten": "Hậu Thổ Trấn Giới",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "tho"
+                ],
+                "uy": 4172.1198776168085,
+                "phi": 43.4,
+                "hoi": 3,
+                "shieldTurns": 2,
+                "scope": "allies"
+              },
+              {
+                "id": "item.hon_thien_lang#4",
+                "ten": "Hỗn Thiên Triền Thân",
+                "dang": "khong_che",
+                "grade": 7,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 3298.4840916159965,
+                "phi": 43.4,
+                "hoi": 3,
+                "controlTurns": 2,
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.ngan_hac_kiem#5",
+                "ten": "Hạc Xung Thiên Lý",
+                "dang": "cong",
+                "grade": 5,
+                "he": [
+                  "hoa"
+                ],
+                "uy": 615.1465265888003,
+                "phi": 12,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.tinh_phong_binh#6",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 1188.9222022970687,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "npc.tan_tu_cao_tham.2",
+            "ten": "Thích Hạo",
+            "loai": "tu_si",
+            "khiHuyet": 32034,
+            "khiHuyetToiDa": 38448,
+            "linhLuc": 37,
+            "linhLucToiDa": 184.4,
+            "statuses": [
+              {
+                "kind": "haste",
+                "turns": 1,
+                "power": 7,
+                "he": [
+                  "phong"
+                ],
+                "skills": [
+                  "item.tinh_phong_binh#4"
+                ]
+              }
+            ],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 3,
+            "actions": 3,
+            "combo": 0.06,
+            "mainSkill": {
+              "ten": "Khai Thiên Nhất Kích",
+              "heSo": 3.94
+            },
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 833.3785367087623,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.lien_hoan_kiem",
+                "ten": "Liên Hoàn Kiếm",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 4200.227825012163,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.kiem_khi_tung_hoanh",
+                "ten": "Kiếm Khí Tung Hoành",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 6720.36452001946,
+                "phi": 68,
+                "hoi": 2,
+                "scope": "spread"
+              },
+              {
+                "id": "chieu.nhat_tuyen_thien",
+                "ten": "Nhất Tuyến Thiên",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 9240.501215026758,
+                "phi": 66.5,
+                "hoi": 3
+              },
+              {
+                "id": "item.khai_thien_quyen#0",
+                "ten": "Khai Thiên Nhất Kích",
+                "dang": "cong",
+                "body": true,
+                "grade": 7,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 9880.938082725928,
+                "phi": 37.8,
+                "hoi": 2
+              },
+              {
+                "id": "item.toai_nhac_quyen#1",
+                "ten": "Toái Nhạc Băng Quyền",
+                "dang": "cong",
+                "body": true,
+                "grade": 6,
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 3361.3624664725385,
+                "phi": 22.1,
+                "hoi": 1,
+                "effects": [
+                  {
+                    "kind": "empower",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.bat_diet_kim_than#2",
+                "ten": "Kim Thân Bất Diệt",
+                "dang": "thu",
+                "grade": 7,
+                "he": [
+                  "kim"
+                ],
+                "uy": 5344.00546110902,
+                "phi": 39.2,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "endure",
+                    "turns": 2,
+                    "ratio": 0.3,
+                    "chance": 1
+                  }
+                ]
+              },
+              {
+                "id": "item.thai_son_ap_dinh#3",
+                "ten": "Thái Sơn Áp Đỉnh",
+                "dang": "khong_che",
+                "grade": 6,
+                "he": [
+                  "tho"
+                ],
+                "uy": 2164.1903090439237,
+                "phi": 20.8,
+                "hoi": 2,
+                "effects": [
+                  {
+                    "kind": "sunder",
+                    "turns": 2,
+                    "ratio": 0.12,
+                    "chance": 0.5
+                  }
+                ],
+                "controlChance": 0.8
+              },
+              {
+                "id": "item.tinh_phong_binh#4",
+                "ten": "Tịnh Phong Phất Trần",
+                "dang": "hoi_phuc",
+                "grade": 7,
+                "he": [
+                  "phong"
+                ],
+                "uy": 7330.927708999252,
+                "phi": 42,
+                "hoi": 3,
+                "effects": [
+                  {
+                    "kind": "cleanse",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1,
+                    "count": 2
+                  },
+                  {
+                    "kind": "haste",
+                    "scope": "allies",
+                    "turns": 1,
+                    "chance": 1
+                  }
+                ],
+                "scope": "allies"
+              }
+            ]
+          },
+          {
+            "id": "enemy.thanh_nguu",
+            "ten": "Thanh Ngưu",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_g2b6tj",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 9313,
+            "linhLuc": 312,
+            "linhLucToiDa": 324,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 292.7815182316333,
+                "phi": 12,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.giac_dot",
+                "ten": "Giác Đột Xuyên Phong",
+                "dang": "cong",
+                "he": [
+                  "tho"
+                ],
+                "uy": 1405.35128751184,
+                "phi": 29.7,
+                "hoi": 2
+              }
+            ]
+          },
+          {
+            "id": "enemy.bach_ngach_ho",
+            "ten": "Bạch Ngạch Hổ",
+            "loai": "yeu_thu",
+            "allyKind": "pet",
+            "familiarId": "fam_qm1aa8",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 14759,
+            "linhLuc": 600,
+            "linhLucToiDa": 600,
+            "statuses": [],
+            "effectsApplied": 0,
+            "controlApplied": false,
+            "frozen": false,
+            "shieldTurns": 0,
+            "turnRound": 2,
+            "actions": 2,
+            "combo": 0,
+            "chieu": [
+              {
+                "id": "innate.chan_nguyen_kich",
+                "ten": "Chân Nguyên Kích",
+                "dang": "cong",
+                "he": [
+                  "vo_sac"
+                ],
+                "uy": 497.7285809937766,
+                "phi": 23,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.can_xe",
+                "ten": "Yêu Nha Phệ",
+                "dang": "cong",
+                "he": [
+                  "kim"
+                ],
+                "uy": 1659.0952699792551,
+                "phi": 42,
+                "hoi": 0
+              },
+              {
+                "id": "chieu.quy_giap_thu",
+                "ten": "Huyền Giáp Bế Thủ",
+                "dang": "thu",
+                "he": [
+                  "kim"
+                ],
+                "uy": 2810.7025750236794,
+                "phi": 45.4,
+                "hoi": 3
+              }
+            ]
+          },
+          {
+            "id": "item.tran_ban_van_nhac",
+            "ten": "Trận nhãn Vạn Nhạc Trấn Sơn Trận",
+            "loai": "tu_si",
+            "allyKind": "formation",
+            "khiHuyet": 0,
+            "khiHuyetToiDa": 19224,
+            "chieu": []
+          }
+        ],
+        "mucTieu": "d2",
+        "nhatKyTail": [
+          "Bầy của ngươi: 17 đòn, tổng 27669 sát thương.",
+          "Thích Hạo: Tịnh Phong Phất Trần, hồi 3959 khí huyết.",
+          "Thích Hạo: Tịnh hóa, không có gì để gỡ.",
+          "Thích Hạo: Ngự phong.",
+          "Thích Hạo: Trảm Thần Phù vào Tầm Bảo Điêu, 2432 sát thương (2432 = 2.171,73 · đặc tính ×1,12).",
+          "\u0001Hiệp 4",
+          "Ma Thiên Ảnh: Hồi xuân, hồi 738 khí huyết.",
+          "Linh khế tương thông, ngươi hồi 5.4 linh lực."
+        ],
+        "battleKeys": [
+          "req",
+          "daGiaoChien",
+          "rng",
+          "hiep",
+          "luot",
+          "diTruoc",
+          "ta",
+          "dongMinh",
+          "dich",
+          "mucTieu",
+          "nhatKy",
+          "familiars",
+          "captureKinds",
+          "captureRoom",
+          "bands",
+          "link",
+          "formations",
+          "fx",
+          "playerHabit",
+          "natalUsed",
+          "skillUses",
+          "fxCtx",
+          "captureHit",
+          "bandRun"
+        ]
+      }
+    }
+  ]
+}
